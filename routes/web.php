@@ -2,10 +2,25 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'welcome', [
-    "tasks" => [
-        "Go to the market",
-        "Walk the dog",
-        "Watch a video tutorial"
-    ]
-]);
+Route::get('/', function () {
+    $ideas = session()->get("ideas", []);
+
+    return view('ideas', [
+        "ideas" => $ideas
+    ]);
+});
+
+Route::post('/ideas', function () {
+    $idea = request("idea");
+
+    session()->push("ideas", $idea);
+
+    return redirect('/');
+});
+
+// Temporary
+Route::get("/delete-ideas", function () {
+    session()->forget("ideas");
+
+    return redirect('/');
+});
